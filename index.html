@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New - Build QA Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <header class="top-nav">
+        <div class="container flex items-center justify-between" style="height: 100%;">
+            <div class="flex items-center gap-4">
+                <div class="logo-small">
+                    <img src="images/vsp-logo.webp" alt="vSplash Logo" style="height: 28px; width: auto;">
+                </div>
+                <div class="workspace-only flex items-center gap-4">
+                    <div style="width: 1px; height: 24px; background: var(--border-subtle); margin: 0 12px;"></div>
+                    <div class="flex items-center gap-2">
+                        <span id="current-build-id" style="font-weight: 600; color: white;">---</span>
+                        <span class="badge badge-warning"
+                            style="background: var(--status-ignore-bg); color: var(--status-ignore); font-weight: 600;">New
+                            - Build</span>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right flex items-center gap-4">
+                <button class="btn-feedback workspace-only" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width: 16px; height: 16px;">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    Share Feedback
+                </button>
+                <div class="workspace-only flex items-center gap-4"
+                    style="border-left: 1px solid rgba(255,255,255,0.1); padding-left: 16px;">
+                    <span class="text-caption" style="font-weight: 500; color: white;">John Doe</span>
+                    <div class="profile-menu" id="profile-menu">
+                        <button class="avatar-chip" id="profile-menu-trigger" type="button" aria-haspopup="menu"
+                            aria-expanded="false">
+                            <span class="avatar"></span>
+                            <i data-lucide="chevron-down" style="width: 14px; color: var(--ink-900);"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profile-dropdown" hidden>
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-user">
+                                    <span class="profile-dropdown-name">John Doe</span>
+                                    <span class="profile-dropdown-role">QA Lead</span>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-divider"></div>
+                            <button class="profile-dropdown-item danger" type="button">
+                                <i data-lucide="log-out" style="width: 16px;"></i>
+                                <span>Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SCREEN 1: BUILD ENTRY -->
+    <main id="screen-entry" class="screen active"
+        style="align-items: center; justify-content: center; min-height: calc(100vh - 60px); background: radial-gradient(circle at top center, rgba(148, 226, 70, 0.08), transparent 45%), var(--surface-0);">
+        <div class="landing-card"
+            style="background: var(--surface-0); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 48px; width: 100%; max-width: 540px; box-shadow: var(--elev-2);">
+            <div style="text-align: center; margin-bottom: 32px;">
+                <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px;">Start QA
+                    Audit</h1>
+                <p style="color: var(--text-secondary); font-size: 15px;">Enter the Order ID and select the scope to
+                    begin.</p>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 24px; text-align: left;">
+                <label for="iris-id-input"
+                    style="display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Order
+                    ID</label>
+                <div class="input-group">
+                    <input type="text" id="iris-id-input" class="input-main"
+                        placeholder="Enter Order ID (e.g. PWS-1234)" autocomplete="off"
+                        style="width: 100%; padding: 16px 20px; font-size: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                    <div id="lookup-feedback" class="text-caption"
+                        style="margin-top: 8px; height: 18px; text-align: left;"></div>
+                </div>
+            </div>
+
+            <div class="checkbox-group"
+                style="display: flex; gap: 24px; margin-bottom: 32px; padding: 16px; background: rgba(197, 249, 85, 0.05); border-radius: 12px; border: 1px solid rgba(197, 249, 85, 0.2);">
+                <label class="custom-checkbox"
+                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none;">
+                    <input type="checkbox" id="group-build" checked
+                        style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--ink-900);">
+                    <span class="label-text"
+                        style="font-size: 15px; font-weight: 600; color: var(--text-primary);">Build</span>
+                </label>
+                <label class="custom-checkbox"
+                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none;">
+                    <input type="checkbox" id="group-content" checked
+                        style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--ink-900);">
+                    <span class="label-text"
+                        style="font-size: 15px; font-weight: 600; color: var(--text-primary);">Content</span>
+                </label>
+            </div>
+
+            <div style="display: flex; gap: 16px;">
+                <button id="btn-start-qa" class="btn btn-primary"
+                    style="flex: 1; padding: 16px; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    Run Audit <i data-lucide="play" style="width: 18px;"></i>
+                </button>
+                <button id="btn-view-logs" class="btn btn-outline"
+                    style="flex: 1; padding: 16px; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;"
+                    onclick="document.getElementById('btn-start-qa').click()">
+                    View Logs <i data-lucide="file-text" style="width: 18px;"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SCREEN 3: RUNNING AUDIT LOADER -->
+    <main id="screen-loader" class="screen"
+        style="display: none; justify-content: center; align-items: center; min-height: calc(100vh - 76px); background: radial-gradient(circle at top center, rgba(148, 226, 70, 0.08), transparent 45%), var(--surface-0); padding: 40px 24px;">
+        <div class="qa-left-single">
+            <span class="qa-badge running">✳ Running Quality Audit</span>
+
+            <h1 class="qa-title" id="loader-title">Analysing PWS-1052742</h1>
+
+            <p class="qa-desc">
+                Please wait while we perform comprehensive quality checks
+            </p>
+
+            <div class="qa-progress-wrap">
+                <div class="qa-progress-meta">
+                    <div class="qa-progress-info">
+                        <span>Progress</span>
+                        <span class="qa-progress-sep"></span>
+                        <span>Time: <strong id="loader-time">00:00</strong></span>
+                    </div>
+                    <div id="loader-percent" class="qa-progress-percent">0%</div>
+                </div>
+
+                <div class="qa-progress-bar">
+                    <div id="loader-bar" style="width: 0%;"></div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+                    <button class="qa-cancel-text-btn" id="btn-cancel-audit" type="button">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ghost Steps & Dynamic Carousel Cards -->
+            <div class="qa-audit-card qa-audit-stack-container" id="loader-steps-container">
+                <!-- LAYER 1: Ghost Background Checklist -->
+                <div class="qa-ghost-steps" id="loader-ghost-steps">
+                    <!-- Generated dynamically by app.js -->
+                </div>
+
+                <!-- LAYER 2: Simplified Interactive Carousel suggestions -->
+                <div id="loader-suggestions" class="qa-suggestion-card">
+                    <span class="qa-suggestion-icon">💡</span>
+                    <div class="qa-suggestion-title">DID YOU KNOW?</div>
+                    <div class="qa-suggestion-text" id="loader-suggestion-text">
+                        <span class="qa-skeleton-text" style="width: 250px; height: 16px;"></span>
+                        <span class="qa-skeleton-text" style="width: 180px; height: 16px; margin-top: 8px;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SCREEN 2: UNIFIED QA WORKSPACE -->
+    <main id="screen-workspace" class="screen">
+        <div class="container">
+            <div class="workspace-grid" id="workspace-grid">
+                <!-- Left Panel: Sidebar -->
+                <aside class="panel-left" id="panel-left">
+                    <div class="sidebar-header"
+                        style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; margin-bottom: 0;">
+                        <h2 class="sidebar-title"
+                            style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin: 0;">Audit
+                            Summary</h2>
+                        <button id="sidebar-toggle-btn" class="btn btn-ghost" style="padding: 4px;">
+                            <i data-lucide="panel-left-close" style="width: 18px;"></i>
+                        </button>
+                    </div>
+
+                    <div class="card" style="margin-top: 0;">
+                        <div class="flex items-center gap-2" style="margin-bottom: 12px;">
+                            <div class="mini-icon-circle"
+                                style="background: var(--status-fail-bg); color: var(--status-fail);">
+                                <i data-lucide="gauge" style="width: 18px;"></i>
+                            </div>
+                            <h2 style="font-size: 15px; font-weight: 700;">Audit Score</h2>
+                        </div>
+                        <div
+                            style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 0;">
+                            <div id="audit-score-ring" class="score-gauge">
+                                <div class="score-gauge-inner">
+                                    <span id="audit-score-text" class="score-gauge-value">8/10</span>
+                                </div>
+                            </div>
+                            <p id="audit-score-label" style="font-weight: 600; margin-top: 16px; font-size: 14px;">
+                                Checkpoints Failed</p>
+                            <div id="audit-score-stats"
+                                style="margin-top: 16px; width: 100%; display: flex; justify-content: center; align-items: center; gap: 18px;">
+                                <div style="text-align: center;">
+                                    <span class="text-caption">Passed</span>
+                                    <p id="audit-passed-count"
+                                        style="font-size: 18px; font-weight: 600; color: #16A34A;">8</p>
+                                </div>
+                                <div style="width: 1px; height: 32px; background: #E2E8F0;"></div>
+                                <div style="text-align: center;">
+                                    <span class="text-caption">Failed</span>
+                                    <p id="audit-failed-count"
+                                        style="font-size: 18px; font-weight: 600; color: #DC2626;">2</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mini-score" title="8/10 Passed">
+                            <div id="audit-mini-score" class="mini-score-circle">8</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex items-center gap-2" style="margin-bottom: 16px;">
+                            <div class="mini-icon-circle"
+                                style="background: var(--surface-2); color: var(--text-secondary);">
+                                <i data-lucide="file-text" style="width: 18px;"></i>
+                            </div>
+                            <h2 style="font-size: 15px; font-weight: 700;">Content Stats</h2>
+                        </div>
+                        <div class="flex gap-4" style="width: 100%; justify-content: center; align-items: center;">
+                            <div style="text-align: center;">
+                                <span class="text-caption">Passed</span>
+                                <p id="content-passed-count" style="font-size: 18px; font-weight: 600; color: #16A34A;">
+                                    15</p>
+                            </div>
+                            <div style="width: 1px; height: 32px; background: #E2E8F0;"></div>
+                            <div style="text-align: center;">
+                                <span class="text-caption">Failed</span>
+                                <p id="content-failed-count" style="font-size: 18px; font-weight: 600; color: #DC2626;">
+                                    2</p>
+                            </div>
+                        </div>
+                        <div class="mini-summary" title="Content Stats: 15 Passed, 2 Failed">
+                            <div class="mini-icon-circle"><i data-lucide="file-text" style="width: 18px;"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex items-center gap-2" style="margin-bottom: 16px;">
+                            <div class="mini-icon-circle"
+                                style="background: var(--surface-2); color: var(--text-secondary);">
+                                <i data-lucide="layout" style="width: 18px;"></i>
+                            </div>
+                            <h2 style="font-size: 15px; font-weight: 700;">Build Stats</h2>
+                        </div>
+                        <div class="flex gap-4" style="width: 100%; justify-content: center; align-items: center;">
+                            <div style="text-align: center;">
+                                <span class="text-caption">Passed</span>
+                                <p id="build-passed-count" style="font-size: 18px; font-weight: 600; color: #16A34A;">8
+                                </p>
+                            </div>
+                            <div style="width: 1px; height: 32px; background: #E2E8F0;"></div>
+                            <div style="text-align: center;">
+                                <span class="text-caption">Failed</span>
+                                <p id="build-failed-count" style="font-size: 18px; font-weight: 600; color: #DC2626;">1
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mini-summary" title="Build Stats: 8 Passed, 1 Failed">
+                            <div class="mini-icon-circle"><i data-lucide="layout" style="width: 18px;"></i></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Panel: Workspace -->
+                <section class="panel-right">
+                    <!-- Meta Bar / Breadcrumb + Versions Selection Dropdown -->
+                    <nav class="breadcrumb"
+                        style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--text-primary); margin-bottom: 24px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; gap: 20px;">
+                        <div class="flex items-center gap-3" style="flex-wrap: wrap;">
+                            <button class="back-btn" aria-label="Go back" type="button"
+                                style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--text-primary); border-radius: var(--radius-sm); border: none; background: transparent; cursor: pointer; transition: background 0.2s;">
+                                <i data-lucide="arrow-left" style="width: 18px;"></i>
+                            </button>
+                            <a href="#"
+                                style="color: var(--text-primary); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500;"><span>Business
+                                    Name</span>
+                                <i data-lucide="arrow-up-right" style="width: 12px;"></i></a>
+                            <span style="color: var(--text-tertiary); font-weight: 300;">|</span>
+                            <a href="#"
+                                style="color: var(--text-primary); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500;"><span>DCT</span>
+                                <i data-lucide="arrow-up-right" style="width: 12px;"></i></a>
+                            <span style="color: var(--text-tertiary); font-weight: 300;">|</span>
+                            <a href="#"
+                                style="color: var(--text-primary); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500;"><span>Zylo</span>
+                                <i data-lucide="arrow-up-right" style="width: 12px;"></i></a>
+                            <span style="color: var(--text-tertiary); font-weight: 300;">|</span>
+                            <a href="#"
+                                style="color: var(--text-primary); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500;"><span>Atarim</span>
+                                <i data-lucide="arrow-up-right" style="width: 12px;"></i></a>
+                            <span style="color: var(--text-tertiary); font-weight: 300;">|</span>
+                            <span style="font-weight: 500;">Product Code</span>
+                        </div>
+
+                        <!-- Dropdown aligned to the right side of the breadcrumb navigation bar -->
+                        <div class="premium-dropdown version-dropdown" id="version-dropdown"
+                            style="position: relative; width: 265px; flex-shrink: 0;">
+                            <div class="premium-dropdown-trigger version-dropdown-trigger"
+                                style="display: flex; justify-content: space-between; gap: 6px; align-items: center; width: 100%; border: 1px solid #cbd5e1; border-radius: 9999px; padding: 6px 12px; font-size: 11px; font-weight: 500; color: #4b5563; background: #ffffff; cursor: pointer; transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05); box-sizing: border-box; height: 30px;">
+                                <span id="selected-version"
+                                    style="overflow: hidden; text-overflow: clip; white-space: nowrap; max-width: calc(100% - 20px);">V5
+                                    - abhimithra - Jan 19, 2026, 9:36 AM</span>
+                                <i data-lucide="chevron-down"
+                                    style="width: 14px; height: 14px; margin-left: 6px; flex-shrink: 0;"></i>
+                            </div>
+                            <div class="premium-dropdown-menu version-dropdown-menu" id="version-dropdown-menu"
+                                style="position: absolute; top: calc(100% + 6px); right: 0; width: 100%; background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 12px; box-shadow: var(--elev-3); z-index: 1000; overflow: hidden; display: none; padding: 4px 0;">
+                                <div class="premium-dropdown-item version-dropdown-item selected" data-value="V5"
+                                    data-text="V5 - abhimithra - Jan 19, 2026, 9:36 AM"
+                                    style="padding: 8px 16px; font-size: 12px; color: var(--text-primary); cursor: pointer; transition: background 0.2s;">
+                                    V5 - abhimithra - Jan 19, 2026, 9:36 AM</div>
+                                <div class="premium-dropdown-item version-dropdown-item" data-value="V4"
+                                    data-text="V4 - patnayakuni - Jan 18, 2026, 3:15 PM"
+                                    style="padding: 8px 16px; font-size: 12px; color: var(--text-primary); cursor: pointer; transition: background 0.2s;">
+                                    V4 - patnayakuni - Jan 18, 2026, 3:15 PM</div>
+                                <div class="premium-dropdown-item version-dropdown-item" data-value="V3"
+                                    data-text="V3 - shitalajit - Jan 15, 2026, 11:20 AM"
+                                    style="padding: 8px 16px; font-size: 12px; color: var(--text-primary); cursor: pointer; transition: background 0.2s;">
+                                    V3 - shitalajit - Jan 15, 2026, 11:20 AM</div>
+                                <div class="premium-dropdown-item version-dropdown-item" data-value="V2"
+                                    data-text="V2 - developer - Jan 12, 2026, 9:05 AM"
+                                    style="padding: 8px 16px; font-size: 12px; color: var(--text-primary); cursor: pointer; transition: background 0.2s;">
+                                    V2 - developer - Jan 12, 2026, 9:05 AM</div>
+                                <div class="premium-dropdown-item version-dropdown-item" data-value="V1"
+                                    data-text="V1 - system - Jan 10, 2026, 10:00 AM"
+                                    style="padding: 8px 16px; font-size: 12px; color: var(--text-primary); cursor: pointer; transition: background 0.2s;">
+                                    V1 - system - Jan 10, 2026, 10:00 AM</div>
+                            </div>
+                        </div>
+                    </nav>
+
+
+
+                    <div class="checklist-header"
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px;">
+                        <div class="flex items-baseline gap-3" style="line-height: 1; align-items: baseline;">
+                            <h1 id="checklist-title"
+                                style="font-size: 22px; font-weight: 700; margin: 0; padding: 0; line-height: 1;">
+                                Content Checklist</h1>
+                            <span id="checklist-summary"
+                                style="font-size: 13px; font-style: italic; color: var(--status-fail); font-weight: 400; margin: 0; padding: 0; line-height: 1;">
+                                17 issues identified in 10 checkpoints</span>
+                        </div>
+                        <div class="flex gap-3 items-center">
+                            <div class="premium-dropdown" id="status-dropdown">
+                                <div class="premium-dropdown-trigger">
+                                    <span id="selected-status">Failed</span>
+                                    <i data-lucide="chevron-down" style="width: 14px;"></i>
+                                </div>
+                                <div class="premium-dropdown-menu">
+                                    <div class="premium-dropdown-item selected" data-value="failed">Failed</div>
+                                    <div class="premium-dropdown-item" data-value="ignored">Ignored</div>
+                                    <div class="premium-dropdown-item" data-value="passed">Passed</div>
+                                    <div class="premium-dropdown-item" data-value="all">All</div>
+                                </div>
+                            </div>
+
+                            <div class="segmented-control" id="content-build-toggle">
+                                <div class="slider"></div>
+                                <button class="active" data-target="content">Content</button>
+                                <button data-target="build">Build</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 1: Contact Details -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="ah-left">
+                                <span class="ah-title">Content - Contact details validation</span>
+                                <div class="info-icon"
+                                    data-tooltip="Ensures all phone numbers, emails, and physical addresses are consistent and correctly formatted.">
+                                    <i data-lucide="info" style="width: 14px;"></i>
+                                </div>
+                            </div>
+                            <div class="ah-right">
+                                <span class="tag tag-failed">Failed</span>
+                                <button class="ignore-btn" title="Ignore"><i data-lucide="eye-off"
+                                        style="width: 18px;"></i> Ignore</button>
+                                <button class="json-btn" title="View JSON"><i data-lucide="braces"
+                                        style="width: 18px;"></i></button>
+                                <div class="comment-badge-wrap">
+                                    <i data-lucide="message-square"
+                                        style="width: 20px; color: var(--text-primary);"></i>
+                                    <span class="comment-count">3</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="ah-chevron" style="width: 20px;"></i>
+                            </div>
+                        </div>
+                        <div class="accordion-body">
+                            <table class="audit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Page Name</th>
+                                        <th>Missing in Website</th>
+                                        <th>Error Description</th>
+                                        <th>Design/Build</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><a href="#" class="page-link">Family Law <i data-lucide="arrow-up-right"
+                                                    style="width: 12px;"></i></a></td>
+                                        <td class="center-col">1</td>
+                                        <td>Phone number format inconsistency — missing area code prefix</td>
+                                        <td class="yesno-col">
+                                            <button class="yesno-btn yes">Yes</button>
+                                            <button class="yesno-btn no">No</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><a href="#" class="page-link">Home <i data-lucide="arrow-up-right"
+                                                    style="width: 12px;"></i></a></td>
+                                        <td class="center-col">2</td>
+                                        <td>Email address not linked with mailto protocol</td>
+                                        <td class="yesno-col">
+                                            <button class="yesno-btn yes">Yes</button>
+                                            <button class="yesno-btn no">No</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><a href="#" class="page-link">Criminal Defense <i
+                                                    data-lucide="arrow-up-right" style="width: 12px;"></i></a></td>
+                                        <td class="center-col">1</td>
+                                        <td>Physical address missing suite number</td>
+                                        <td class="yesno-col">
+                                            <button class="yesno-btn yes">Yes</button>
+                                            <button class="yesno-btn no">No</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 2: Content Check -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="ah-left">
+                                <span class="ah-title">Content - Content Check</span>
+                                <div class="info-icon"
+                                    data-tooltip="Verifies that the content aligns with the user's initial request and business requirements.">
+                                    <i data-lucide="info" style="width: 14px;"></i>
+                                </div>
+                            </div>
+                            <div class="ah-right">
+                                <span class="tag tag-failed">Failed</span>
+                                <button class="ignore-btn" title="Ignore"><i data-lucide="eye-off"
+                                        style="width: 18px;"></i> Ignore</button>
+                                <button class="json-btn" title="View JSON"><i data-lucide="braces"
+                                        style="width: 18px;"></i></button>
+                                <div class="comment-badge-wrap">
+                                    <i data-lucide="message-square"
+                                        style="width: 20px; color: var(--text-primary);"></i>
+                                    <span class="comment-count">1</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="ah-chevron" style="width: 20px;"></i>
+                            </div>
+                        </div>
+                        <div class="accordion-body">
+                            <table class="audit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Page Name</th>
+                                        <th>Missing in Website</th>
+                                        <th>Error Description</th>
+                                        <th>Design/Build</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><a href="#" class="page-link">Home <i data-lucide="arrow-up-right"
+                                                    style="width: 12px;"></i></a></td>
+                                        <td class="center-col">2</td>
+                                        <td>Hero copy includes unauthorized word "SaaS" not in original brief</td>
+                                        <td class="yesno-col">
+                                            <button class="yesno-btn yes">Yes</button>
+                                            <button class="yesno-btn no">No</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><a href="#" class="page-link">Dui/Dwi <i data-lucide="arrow-up-right"
+                                                    style="width: 12px;"></i></a></td>
+                                        <td class="center-col">1</td>
+                                        <td>Footer link text "Privacy Polciy" — spelling error</td>
+                                        <td class="yesno-col">
+                                            <button class="yesno-btn yes">Yes</button>
+                                            <button class="yesno-btn no">No</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 3: SEO Audit -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="ah-left">
+                                <span class="ah-title">Content - SEO Audit</span>
+                                <div class="info-icon"
+                                    data-tooltip="Checks for SEO best practices including meta tags, heading structure, and keyword optimization.">
+                                    <i data-lucide="info" style="width: 14px;"></i>
+                                </div>
+                            </div>
+                            <div class="ah-right">
+                                <span class="tag tag-failed">Failed</span>
+                                <button class="ignore-btn" title="Ignore"><i data-lucide="eye-off"></i> Ignore</button>
+                                <button class="json-btn" title="View JSON"><i data-lucide="braces"
+                                        style="width: 18px;"></i></button>
+                                <div class="comment-badge-wrap">
+                                    <i data-lucide="message-square"
+                                        style="width: 20px; color: var(--text-primary);"></i>
+                                    <span class="comment-count">2</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="ah-chevron" style="width: 20px;"></i>
+                            </div>
+                        </div>
+                        <div class="accordion-body">
+                            <table class="audit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Page Name</th>
+                                        <th>Missing in Website</th>
+                                        <th>Error Description</th>
+                                        <th>Design/Build</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><a href="#" class="page-link">Criminal Defense <i
+                                                    data-lucide="arrow-up-right" style="width: 12px;"></i></a></td>
+                                        <td class="center-col">1</td>
+                                        <td>Missing H1 meta title tag on page</td>
+                                        <td class="yesno-col">
+                                            <button class="yesno-btn yes">Yes</button>
+                                            <button class="yesno-btn no">No</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Accordion 4: Featured Image -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="ah-left">
+                                <span class="ah-title">Content - Featured Image Presence, Relevance</span>
+                                <div class="info-icon"
+                                    data-tooltip="Ensures a high-quality featured image is present and relevant to the content.">
+                                    <i data-lucide="info" style="width: 14px;"></i>
+                                </div>
+                            </div>
+                            <div class="ah-right">
+                                <span class="tag tag-failed">Failed</span>
+                                <button class="ignore-btn" title="Ignore"><i data-lucide="eye-off"></i> Ignore</button>
+                                <button class="json-btn" title="View JSON"><i data-lucide="braces"
+                                        style="width: 18px;"></i></button>
+                                <div class="comment-badge-wrap">
+                                    <i data-lucide="message-square"
+                                        style="width: 20px; color: var(--text-primary);"></i>
+                                    <span class="comment-count">0</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="ah-chevron" style="width: 20px;"></i>
+                            </div>
+                        </div>
+                        <div class="accordion-body">
+                            <table class="audit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Page Name</th>
+                                        <th>Missing in Website</th>
+                                        <th>Error Description</th>
+                                        <th>Design/Build</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><a href="#" class="page-link">Family Law <i data-lucide="arrow-up-right"
+                                                    style="width: 12px;"></i></a></td>
+                                        <td class="center-col">1</td>
+                                        <td>Featured image missing on service page</td>
+                                        <td class="yesno-col">
+                                            <button class="yesno-btn yes">Yes</button>
+                                            <button class="yesno-btn no">No</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="accordion-list"></div>
+                    <div id="empty-state" class="empty-state" hidden>No checkpoints match this filter.</div>
+
+                    <footer class="app-footer"
+                        style="text-align: center; margin-top: auto; padding: 12px 0 4px 0; opacity: 0.5; width: 100%;">
+                        <p class="text-caption">© 2026 vSplash New Build Tool</p>
+                    </footer>
+                </section>
+
+            </div>
+        </div>
+
+
+
+    </main>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="modal-overlay" id="modal-overlay" hidden></div>
+
+    <div class="app-modal" id="json-modal" hidden>
+        <div class="app-modal-header">
+            <h3 id="json-modal-title">Checkpoint JSON</h3>
+            <button class="modal-close-btn" id="json-modal-close" type="button">
+                <i data-lucide="x" style="width: 18px;"></i>
+            </button>
+        </div>
+        <pre class="json-modal-body" id="json-modal-body"></pre>
+    </div>
+
+    <aside class="comments-drawer" id="comments-modal" hidden>
+        <div class="comments-drawer-header">
+            <div class="comments-drawer-heading">
+                <h3>Comments</h3>
+                <span id="comments-modal-title">Checkpoint</span>
+            </div>
+            <button class="comments-drawer-close" id="comments-modal-close" type="button">
+                <i data-lucide="x" style="width: 18px;"></i>
+            </button>
+        </div>
+        <div class="comments-drawer-body" id="comments-modal-body"></div>
+        <div class="comments-drawer-composer">
+            <div class="composer-avatar">JD</div>
+            <div class="composer-main">
+                <div class="composer-editor-card">
+                    <div class="comments-toolbar">
+                        <button type="button" data-command="bold">B</button>
+                        <button type="button" data-command="italic"><i>I</i></button>
+                        <button type="button" data-command="underline"><u>U</u></button>
+                        <button type="button" data-command="foreColor" data-value="#DC2626">A<div
+                                style="height: 2px; width: 100%; background: #DC2626; margin-top: 1px;"></div></button>
+                        <div style="width: 1px; height: 16px; background: #e2e8f0; margin: 0 4px;"></div>
+                        <button type="button" data-command="insertUnorderedList"><i data-lucide="list"
+                                style="width: 14px;"></i></button>
+                        <button type="button" data-command="justifyLeft"><i data-lucide="align-left"
+                                style="width: 14px;"></i></button>
+                        <button type="button" data-command="formatBlock" data-value="BLOCKQUOTE"><i data-lucide="quote"
+                                style="width: 14px;"></i></button>
+                        <button type="button" data-command="createLink"><i data-lucide="link"
+                                style="width: 14px;"></i></button>
+                    </div>
+                    <div id="comments-editor" class="comments-editor-input" contenteditable="true"
+                        placeholder="Type your comment..."></div>
+                </div>
+                <div class="composer-actions">
+                    <button class="comments-send-btn" id="comments-send-btn" type="button">
+                        <i data-lucide="send" style="width: 18px;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="app-modal" id="ignore-modal" hidden>
+        <div class="app-modal-header" style="border-bottom: none; padding: 24px 24px 8px 24px;">
+            <h3 id="ignore-modal-title" style="font-size: 20px; font-weight: 700; color: #111827; margin: 0;">Ignore
+                this issue?</h3>
+            <button class="modal-close-btn" id="ignore-modal-close" type="button"
+                style="border: none; background: transparent; padding: 4px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #6b7280; width: 32px; height: 32px; transition: background-color 0.2s;">
+                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+            </button>
+        </div>
+        <div class="ignore-modal-body" style="padding: 0 24px 24px 24px;">
+            <h4 id="ignore-checkpoint-title"
+                style="font-size: 15px; font-weight: 700; color: #111827; margin: 0 0 16px 0;">Missing Introduction
+                Section</h4>
+
+            <p style="font-size: 14px; color: #4b5563; margin: 0 0 8px 0; line-height: 1.5;">Are you sure you want to
+                ignore this issue?</p>
+            <p style="font-size: 14px; color: #4b5563; margin: 0 0 20px 0; line-height: 1.5;">
+                Ignored issues will appear as <span
+                    style="color: var(--status-ignore); font-weight: 600;">Ignored</span> in future audits.
+            </p>
+
+            <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                <label for="ignore-comment-input"
+                    style="display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px;">
+                    Add a comment<span style="color: #ef4444; margin-left: 2px;">*</span>
+                </label>
+                <textarea id="ignore-comment-input" class="input-main"
+                    placeholder="Please explain why you are ignoring this issue...."
+                    style="width: 100%; min-height: 100px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--border-subtle); font-family: inherit; font-size: 13px; resize: none; box-sizing: border-box; line-height: 1.5; background: #ffffff; transition: border-color 0.2s, box-shadow 0.2s; outline: none;"></textarea>
+                <div id="ignore-error-msg"
+                    style="color: #ef4444; font-size: 12px; margin-top: 6px; font-weight: 500; display: none;">Comment
+                    is required.</div>
+            </div>
+
+            <div class="ignore-modal-actions"
+                style="display: flex; justify-content: flex-end; gap: 16px; align-items: center; margin-top: 24px;">
+                <button class="btn btn-ghost" id="ignore-cancel-btn" type="button"
+                    style="border: none; background: transparent; color: #4b5563; font-weight: 600; font-size: 14px; cursor: pointer; padding: 10px 16px; border-radius: 9999px; transition: background-color 0.2s;">Cancel</button>
+                <button class="btn" id="ignore-confirm-btn" type="button"
+                    style="background: #111827; color: white; border-radius: 9999px; padding: 10px 24px; font-weight: 600; font-size: 14px; border: none; cursor: pointer; transition: background-color 0.2s, opacity 0.2s; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(17, 24, 39, 0.15);">Ignore
+                    Issue</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
